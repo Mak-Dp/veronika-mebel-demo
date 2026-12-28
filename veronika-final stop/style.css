@@ -1,0 +1,197 @@
+/* 1. Кольори та шрифти: міняй тут */
+:root{--dark:#24211d;--paper:#f4f2ee;--white:#fff;--brass:#8a6420;--brass-light:#dcbc7a;
+  --title:'Cormorant Garamond',Georgia,serif;--text:system-ui,sans-serif;--space:clamp(56px,8vw,104px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:1.05rem/1.65 var(--text);background:var(--paper);color:var(--dark)}
+img{max-width:100%}
+
+/* 2. Типографіка */
+h1,h2,h3{font-family:var(--title);font-weight:600;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6vw,4.6rem);margin-bottom:20px}
+h2{font-size:clamp(2.1rem,4vw,3.1rem);margin-bottom:24px}
+h3{font-size:1.6rem}
+.tag{display:block;color:var(--brass);font-size:.95rem;font-weight:600;margin-bottom:6px}
+
+/* 3. Шапка */
+header{position:sticky;top:0;z-index:2;background:var(--white);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 5%;border-bottom:1px solid #e4dfd6}
+header img{width:96px;height:60px;object-fit:cover;display:block}
+nav{display:flex;gap:28px;font-weight:600;font-size:.98rem}
+nav a{color:var(--dark);text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;white-space:nowrap;transition:border-color .2s}
+nav a:hover,nav a.on{border-color:var(--brass)}
+
+/* 4. Кнопки */
+.btn,.filters button{display:inline-block;font:600 1rem var(--text);padding:14px 28px;margin:6px 8px 6px 0;border:1px solid var(--brass);border-radius:6px;background:var(--brass);color:#fff;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{background:#6f4f17;transform:translateY(-2px)}
+.ghost{background:transparent;color:#fff;border-color:#fff}
+.filters button{background:transparent;color:var(--dark)}
+.filters button.on{background:var(--brass);color:#fff}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2867c9;outline-offset:3px}
+.phone{display:inline-block;margin-left:8px;color:inherit;font-weight:600;white-space:nowrap}
+
+/* 5. Перший екран: фото на всю ширину, текст поверх */
+.hero{display:grid;min-height:min(78vh,720px);color:#fff}
+.hero>*{grid-area:1/1;min-width:0}
+.hero>img{width:100%;height:100%;object-fit:cover;contain:size}
+.hero>div{z-index:1;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:64px 6% 48px;background:linear-gradient(90deg,#15120fe6,#15120f99 55%,#15120f33)}
+.hero h1{max-width:13ch}
+.hero p{font-size:1.2rem;margin-bottom:18px;max-width:36ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:32px;list-style:none;font-weight:600}
+.facts li{border-left:3px solid var(--brass-light);padding-left:12px}
+
+/* 6. Секції */
+section{max-width:1160px;margin:auto;padding:var(--space) 5%}
+main h1{text-align:left}
+.white{background:var(--white);max-width:none}
+.white>*{max-width:1044px;margin-inline:auto}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:56px;align-items:center}
+.split>img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.split p{margin-bottom:18px;max-width:46ch}
+
+/* 7. Картки */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
+.cat img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;margin-bottom:14px;display:block}
+.cat p{color:#5c564d}
+.grid.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.card{background:var(--white);border:1px solid #e4dfd6;border-radius:6px;padding:28px}
+.card b,.cat b{display:block;font:600 2.6rem/1 var(--title);color:var(--brass);margin-bottom:12px}
+.four .cat{border-top:2px solid var(--brass);padding-top:20px}
+
+/* 8. Галерея */
+.mosaic{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin-bottom:24px}
+.mosaic img{width:100%;height:100%;min-height:0;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.filters{margin:8px 0 28px}
+figure{position:relative;overflow:hidden;border-radius:6px;aspect-ratio:4/5}
+figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+figure:hover img{transform:scale(1.04)}
+figcaption{position:absolute;inset:auto 0 0;padding:48px 18px 16px;color:#fff;font:600 1.35rem var(--title);background:linear-gradient(transparent,#000c)}
+
+/* 9. Запитання, заклик, підвал */
+details{background:var(--white);border:1px solid #e4dfd6;border-radius:6px;padding:18px 22px;margin-bottom:10px}
+details.card{padding:18px 22px}
+summary{cursor:pointer;font-weight:600}
+details p{padding-top:10px}
+h2+details{margin-top:0}
+.steps+.note,.steps+h2{margin-top:56px}
+.cta{max-width:none;background:var(--dark);color:#fff;text-align:center}
+.cta p{margin-bottom:20px}
+footer{text-align:center;padding:20px;font-size:.85rem}
+
+/* 10. Анімація */
+.js .reveal{opacity:0;translate:0 16px;transition:opacity .5s,translate .5s}
+.js .reveal.show{opacity:1;translate:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.js .reveal{opacity:1;translate:none}}
+
+/* 11. Телефон */
+@media (max-width:640px){
+  header{flex-direction:column;gap:2px;padding:6px 12px}
+  header img{width:72px;height:40px}
+  nav{width:100%;justify-content:space-between;gap:8px;font-size:.82rem}
+  .hero{min-height:0;background:var(--dark)}
+  .hero>*{grid-area:auto}
+  .hero>img{height:auto;aspect-ratio:4/3;contain:none}
+  .hero>div{background:none;padding:32px 6% 40px}
+  .hero .btn,.cta .btn{width:100%;text-align:center;margin-right:0}
+  .phone{margin:8px 0}
+  .mosaic{grid-template-columns:1fr 1fr;gap:8px}
+}
+
+/* 12. Друга ітерація */
+.tag+h2{max-width:18ch}
+section>.tag+h2+.grid{margin-top:40px}
+section:not(.split)>.tag+h2{margin-inline:auto}
+.cat{overflow:hidden}
+.cat img{transition:scale .6s}
+.cat:hover img{scale:1.04}
+@media (min-width:960px){
+  .grid:not(.four)>.cat:nth-child(2){margin-top:48px}
+  .mosaic{grid-template-columns:repeat(4,1fr);grid-auto-rows:240px}
+  .mosaic img{aspect-ratio:auto}
+  .mosaic img:first-child{grid-area:span 2/span 2}
+  .mosaic img:nth-child(4){grid-column:span 2}
+}
+.btn{min-height:52px;box-shadow:0 6px 18px #0002}
+.btn:active{transform:scale(.97)}
+summary{display:flex;justify-content:space-between;gap:16px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brass);font-size:1.5rem;line-height:1;transition:rotate .2s}
+details[open] summary::after{rotate:45deg}
+.cta h2{font-size:clamp(2.6rem,6vw,4.4rem)}
+.hero>div>*{animation:rise .7s both}
+.hero>div>:nth-child(2){animation-delay:.1s}
+.hero>div>:nth-child(n+3){animation-delay:.2s}
+@keyframes rise{from{opacity:0;translate:0 14px}}
+.bar{display:none}
+@media (max-width:640px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .bar{display:flex;gap:8px;position:fixed;z-index:3;inset:auto 0 0;background:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #e4dfd6}
+  .bar .btn{flex:1;margin:0;padding:12px;text-align:center;box-shadow:none}
+  .bar .call{background:#fff;color:var(--dark)}
+  .bar .call:hover{background:var(--paper)}
+}
+@media (prefers-reduced-motion:reduce){.hero>div>*{animation:none}}
+
+/* 13. Каталог */
+.catalog .cat{display:flex;flex-direction:column;background:var(--white);border:1px solid #e4dfd6;border-radius:10px;padding:0 0 22px;text-align:left;transition:box-shadow .3s,opacity .5s,translate .5s}
+.catalog .cat:hover{box-shadow:0 18px 40px #0000001f}
+.catalog h3,.catalog p{padding:0 22px}
+.catalog p{margin:8px 0 18px}
+.buy{margin-top:auto;padding:16px 22px 0;border-top:1px solid #e4dfd6}
+.buy strong{display:block;margin-bottom:6px}
+.buy .btn{width:100%;margin:0;text-align:center}
+@media (max-width:640px){
+  .grid.catalog{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:14px}
+  .catalog .cat{flex:0 0 84%;scroll-snap-align:start}
+}
+.grid.catalog>.cat.cat:nth-child(2){margin-top:0}
+
+/* 14. Довіра */
+.trust .card{text-align:left}
+.trust p{margin:8px 0 14px}
+.trust a{color:var(--brass);font-weight:600;display:inline-block;padding:6px 0}
+
+/* 15. Перший екран без фото. Колір фону: міняй тут */
+.hero{display:block;max-width:none;min-height:0;padding:0;background:#22332d;text-align:center}
+.hero>div{align-items:center;max-width:960px;margin:auto;padding:clamp(72px,12vw,144px) 6%;background:none}
+.hero h1{max-width:16ch;margin-bottom:24px}
+.hero p{margin-bottom:32px;color:#e3ded3}
+.hero .btn{margin:0;background:var(--brass-light);border-color:var(--brass-light);color:var(--dark)}
+.hero .btn:hover{background:#ead2a0}
+.hero .phone{margin:18px 0 0}
+.facts{justify-content:center;width:100%;gap:12px 48px;margin-top:56px;padding-top:28px;border-top:1px solid #ffffff33;font-weight:500}
+.facts li{border:0;padding:0}
+@media (max-width:640px){
+  .hero>div{padding:56px 6%}
+  .hero .btn{width:100%}
+  .facts{flex-direction:column;margin-top:36px}
+}
+
+/* 16. Світлий перший екран. Колір фону: міняй тут */
+.hero{background:#e6d8bf;color:var(--dark);border-bottom:4px solid var(--brass)}
+.hero p{color:#453e33}
+.hero .btn{background:var(--brass);border-color:var(--brass);color:#fff}
+.hero .btn:hover{background:#6f4f17}
+.facts{border-top-color:#b79f6f}
+
+/* 17. Заголовок по центру, на комп’ютері в один рядок */
+.hero>div{max-width:1200px}
+.hero h1{text-align:center;max-width:none}
+@media (min-width:900px){.hero h1{white-space:nowrap;font-size:min(4.4vw,3.8rem)}}
+
+/* 18. Блок довіри окремо від запитань */
+.trust{max-width:none;background:#ece4d5;border-bottom:1px solid #cdbd9a}
+.trust>*{max-width:1044px;margin-inline:auto}
+
+/* 19. Шапка */
+header{padding:12px max(5%,calc((100% - 1160px)/2));background:#fffffff2;box-shadow:0 4px 20px #0000000f}
+header img{width:104px;height:64px;border-radius:6px}
+nav{gap:36px}
+nav a{border-bottom-width:3px;transition:color .2s,border-color .2s}
+nav a:hover,nav a.on{color:var(--brass)}
+header .head-cta{margin:0;min-height:44px;padding:10px 22px;box-shadow:none}
+@media (max-width:900px){header .head-cta{display:none}}
+@media (max-width:640px){
+  header{padding:8px 12px 4px}
+  header img{width:80px;height:46px}
+  nav{justify-content:space-between;gap:8px}
+}
